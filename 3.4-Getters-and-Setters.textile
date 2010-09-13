@@ -6,6 +6,7 @@ As pointed out above, models just accept everything. For instance if I write:
 The page object will just store this in the database in a column 'rainyday'. This means you can dynamically extend your models during development stage, however if you froze redbean this will generate an error during save().
 
 *Note!* The "type" property is used by RedBean and is reserved. @$page->setType("Foo")@ will *not* work correctly.
+Also, "id" is the bean id and the series of IDs will encompass all object types, not (say) just "Page" objects. E.g. no "Page" object will have the same id as a "Foo" object.
 
 In your models you can override these functions:
 
