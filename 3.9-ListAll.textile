@@ -1,0 +1,23 @@
+RedBean_OODB::listAll returns a plain array containing selected records, so no objects here. This is handy if you want to display a list of items for viewing only.
+
+Usage:
+
+@listAll($type, $start=false, $end=false, $orderby="id ASC", $extraSQL = false)@
+
+
+$type: the Redbean type name 'e.g. page'
+$start: Start with record no..
+$end: How many records may be selected
+$orderby: The order clause
+$extraSQL: This SQL replaces all previous arguments, this is for database specific functions or deviations
+
+Example
+
+<pre>
+<code>
+$users = R::listAll("user"); 
+foreach($users as $user): 
+echo $user["name"]; 
+endforeach; 
+</code>
+</pre>
