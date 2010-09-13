@@ -6,7 +6,7 @@ We take two files index.php and the oodb.php from redbean and we put them in a p
 
 Now, we put some standard html/css/php in our index file to get a nice layout...
 
-@code
+@code@
 <?php session_start(); ?>
 <html><head><title>RedBean CMS | Example</title></head><body>
 <style>
