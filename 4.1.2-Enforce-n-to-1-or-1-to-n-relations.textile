@@ -1,0 +1,9 @@
+Just create for instance your own book model and say:
+<code>
+<pre>
+public function setAuthor( $author ) {
+			$this->cleanRelatedAuthor();
+			$this->command("add", array( $author ) );
+}
+</pre>
+</code>
