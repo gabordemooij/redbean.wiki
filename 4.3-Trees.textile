@@ -1,0 +1,51 @@
+Trees work almost the same as regular associations. In a tree there is a specific type of relation between objects, one is the parent and one is the child.
+
+To add a childobject to a parent, simply use attach() instead of add().
+
+Example
+
+@$parent->attach($child);@
+
+
+
+To fetch all childnodes associated with a specific parent:
+
+Example
+
+@$children = $parent->children();@
+
+
+To get the parent of a child:
+
+Example
+
+@$child->parent(); //not getParent cause that might be a property!@
+
+
+
+To get siblings (excluding current bean):
+
+Example
+
+@$child->siblings();@
+
+
+To verify the current bean has a specific parent:
+
+Example
+
+@$child->hasParent( $parent ); //returns true if $parent is an ancestor of $child@
+
+
+To verify whether a bean has a certain child:
+
+Example
+
+@$parent->hasChild( $child ); //returns true if $child is a child-node somewhere in the tree under parent@
+
+
+To verify $child has sibling $sibling:
+
+Example
+
+@$child->hasSibling( $sibling);@
