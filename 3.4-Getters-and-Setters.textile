@@ -20,3 +20,13 @@ public function setTitle( $title ) {
 
 
 In these overridden functions you can put additional checks, when you are done, just pass the input to the parent object and you are done.
+
+h3. Properties
+
+You can also use properties in the same way as getters and setters:
+
+@$page->title = "Home Page";@
+
+@$page->rainyday = true;@
+
+@if($page->rainyday) { echo "Let's watch a movie inside; it's wet out."; } @
