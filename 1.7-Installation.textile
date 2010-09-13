@@ -1,0 +1,30 @@
+One of the great things of RedBean is the all-in-one package philosophy. I once tried to install a typical ORM solution on a development workstation and it cost me more than two days to configure the beast properly. After figuring out how to install that ORM layer more quickly I threw it all out of the window, just because I was annoyed. Installing Redbean is so easy that I almost wanted to skip this chapter all toghether but for the sake of completeness I discuss the install procedure here.
+
+
+Copy the oodb.php file to a folder of your choice. To use RedBean, include this .php file using the php include command or the require command like this:
+
+require('oodb.php');
+
+that's all.
+
+
+Configuration
+
+As told before, RedBean has no configuration files, all configuration is done in the code file itself, the oodb.php file.
+
+If you open oodb.php in pdt-eclipse you will see a 'todo' appear in your IDE. Click on the todo to navigate to the configuration section of the file. If you use another editor search for '@todo' to find this section.
+
+The configuration section of the file looks like this:
+
+Standard configurations
+$hostname = "localhost"; the host where we should connect to...
+$databasename = "mydatabase"; the name of the database we should select
+$username = "root"; the user for the selected database
+$password = ""; the password, if any, to sign in
+$debugmode = true; do you want to see the queries RedBean performs?
+
+Advanced configurations — use with care
+$freeze = false; freeze the database, RedBean wont change your tables anymore if TRUE !
+$unlockall = true; Easy for newbies; unlocks all beans in the RedBean datastore
+
+To start developing, you only have to fill in the first half, the second half is the more advanced one, we'll discuss that one later. Fill in the database connectivity data in the first half of the configuration section and you are done. Turn debugmode off if you don't want all queries to appear right in your face.
