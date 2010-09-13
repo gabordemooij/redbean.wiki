@@ -29,4 +29,4 @@ You can also use properties in the same way as getters and setters:
 
 @$page->rainyday = true;@
 
-@if($page->rainyday) { echo "Let's watch a movie inside; it's wet out."; } @
+@if($page->rainyday) { echo "Let's watch a movie inside; it's wet out."; }@
