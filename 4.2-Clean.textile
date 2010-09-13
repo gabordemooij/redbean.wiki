@@ -1,0 +1,5 @@
+To discard all RedBean tables use clean(). RedBean's clean functions removes all tables Redbean has created or managed from the database. Other tables will be left untouched.
+
+Example
+
+@Redbean_OODB::clean();@
