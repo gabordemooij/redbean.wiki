@@ -1,9 +1,16 @@
-Just create for instance your own book model and say:
-<code>
+<h2>One-to-Many relations</h2>
+ <p>
+Sometimes associations among beans are not bi-directional. For instance we might have a category system and decide that a book can only have one category. In this case we simply use the belongsTo() method:
+</p>
+
 <pre>
-public function setAuthor( $author ) {
-			$this->cleanRelatedAuthor();
-			$this->command("add", array( $author ) );
-}
+$category = new Category( $id );
+$book = new Book;
+$book->belongsTo( $category ); //don't have to save, association will be generated directly.
 </pre>
-</code>
+<p>
+If you are working from the perspective of a category:
+</p>
+<pre>
+$category->exclusiveAdd( $book );
+</pre>
