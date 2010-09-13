@@ -1,0 +1,38 @@
+To relate two objects use the add() method on one of them.
+
+Example
+
+@$author->add( $book1 );@
+@$author->add( $book2 );@
+
+
+To get all the related objects use the getRelated....() method.
+
+Example
+
+@$books = $author->getRelatedBook();@
+
+
+To break the association use the remove() method.
+
+Example
+
+@$author->remove( $book1 );@
+
+
+
+All relationships in RedBean are by definition N-to-M relationships, which means that unless you override the add() method and perform some additional checks, multiple books can be associated with multiple authors and vice versa.
+
+To clear all associations of an object use the clearRelated...() function.
+
+Example
+
+@$author->clearRelatedBook();@
+
+
+
+To clear all possible associations:
+
+Example
+
+@$author->clearAllRelations();@
