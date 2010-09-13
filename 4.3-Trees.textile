@@ -1,5 +1,7 @@
 Trees work almost the same as regular associations, but they are directed. In a tree there is a specific type of relation between objects, one is the parent and one is the child.
 
+Please note that one bean is not supposed to have multiple parents.
+
 To add a childobject to a parent, simply use attach() instead of add().
 
 Example
@@ -15,7 +17,7 @@ Example
 @$children = $parent->children();@
 
 
-To get the parent of a child:
+To get the immediate parent of a child:
 
 Example
 
