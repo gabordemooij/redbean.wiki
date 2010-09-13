@@ -3,4 +3,4 @@ RedBean is a kind of alternative ORM solution for php. ORM stands for object-rel
 
 For complete documentation visit:
 
-http://www.buurtnerd.nl/redbean.htm
+[[http://www.buurtnerd.nl/redbean.htm]]
