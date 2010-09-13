@@ -1,0 +1,16 @@
+To call dynamic methods in models created by yourself, simply invoke the dynamic setter/getter/adder like this:
+
+<code>
+<pre>
+$this->command( "add", array( $book )  ); //calls: $this->add( $book );
+$this->command( "getRelatedBook", array()  ); //calls: $this->getRelatedBook();
+</pre>
+</code>
+
+More formal:
+
+<code>
+<pre>
+$this->command( <METHODNAME>, <ARRAY OF ARGUMENTS>)  );
+</pre>
+</code>
