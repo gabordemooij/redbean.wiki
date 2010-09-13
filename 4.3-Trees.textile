@@ -1,4 +1,4 @@
-Trees work almost the same as regular associations. In a tree there is a specific type of relation between objects, one is the parent and one is the child.
+Trees work almost the same as regular associations, but they are directed. In a tree there is a specific type of relation between objects, one is the parent and one is the child.
 
 To add a childobject to a parent, simply use attach() instead of add().
 
@@ -23,21 +23,21 @@ Example
 
 
 
-To get siblings (excluding current bean):
+To get siblings (defined as children of the immediate parent of a bean, excluding that current bean itself):
 
 Example
 
 @$child->siblings();@
 
 
-To verify the current bean has a specific parent:
+To verify the current bean has a specific ancestor (parent, or parent of a parent, or so on):
 
 Example
 
 @$child->hasParent( $parent ); //returns true if $parent is an ancestor of $child@
 
 
-To verify whether a bean has a certain child:
+To verify whether a bean has a certain descendant (child, or child of a child, or so on):
 
 Example
 
