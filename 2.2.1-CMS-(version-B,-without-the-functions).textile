@@ -1,0 +1,46 @@
+<pre>
+<code>
+<html><head><title>RedBean CMS | Example</title></head><body color='black'>
+<h1>CMS Example</h1>
+<?php
+$self = $_SERVER["PHP_SELF"]."?";
+$databasename = "tutorial";
+require("../redbean/oodb.php");
+R::gen("Page");
+if (!R::exists("page",1)) { $page = new Page; $page->setTitle("root"); $page->save(); }
+?>
+<?php if($_GET["type"]=="editpage"): $page = new Page($_GET["id"]); ?>
+	<form action="<?=$self?>type=savepage&id=<?php echo $_GET["id"]; ?>&pid=<?php echo $_GET["pid"]; ?>" method="post">
+		<input type="text" name="title" value="<?php echo $page->getTitle(); ?>" />
+		<br /><textarea name="intro" ><?php echo $page->getIntro(); ?></textarea>
+		<br /><textarea name="body" ><?php echo $page->getBody(); ?></textarea>
+		<hr /><input type="submit" name="save" value="save" />
+	</form>
+<?php else: ?>
+	<?php if($_GET["type"]=="savepage"):
+			$parent = new Page( max($_GET["pid"],1) );
+			$page = new Page( $_GET["id"] );
+			$page->importFromPost("title,intro,body");
+			$page->save();
+			$parent->attach( $page );
+	endif; ?>
+	<?php 
+		$currentparent = new Page(max($_GET["pid"],1));
+		$pages = $currentparent->children();
+	?>
+	<?php foreach($pages as $page): ?>
+		<br /><a href="<?=$self?>type=editpage&id=<?php echo $page->getID(); ?>&pid=<?php echo $_GET["pid"]; ?>">edit</a>
+		<a href="<?=$self?>type=overview&pid=<?=$page->getID();?>">beneath</a>
+		<span><?=$page->getTitle()?></span>
+		<br />
+	<?php endforeach; ?>
+		<hr />
+	<?php if ($_GET["pid"] > 1): ?>
+		<a href="<?=$self?>type=overview&pid=<?=$currentparent->parent()->getID()?>">page up</a>
+	<?php endif; ?>
+	<a href="<?=$self?>type=editpage&pid=<?=$currentparent->getID()?>&id=0">add new page</a>
+<?php endif; ?>
+</body>
+</html>
+</code>
+</pre>
