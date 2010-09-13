@@ -1,0 +1,20 @@
+As pointed out above, models just accept everything. For instance if I write:
+
+@$page->setRainyday( "yes" );@
+
+
+The page object will just store this in the database in a column 'rainyday'. This means you can dynamically extend your models during development stage, however if you froze redbean this will generate an error during save().
+
+In your models you can override these functions:
+
+<pre>
+<code>
+public function setTitle( $title ) {
+    if (strlen($title)<3) throw some error...
+    return parent::setTitle( $title );
+}
+</code>
+</pre>
+
+
+In these overridden functions you can put additional checks, when you are done, just pass the input to the parent object and you are done.
