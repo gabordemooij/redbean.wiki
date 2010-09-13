@@ -14,3 +14,5 @@ $customer->setAge(50);
 $oldladies = Customer::find( $customer, array( "age"=>">","gender"=>"=" ) );
 </code>
 </pre>
+
+*Note* You cannot use "type" or "id" as traits. They are reserved by RedBean.
