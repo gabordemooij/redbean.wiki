@@ -1,0 +1,1 @@
+This section describes how you can easily work with related entities in your database using RedBean.
