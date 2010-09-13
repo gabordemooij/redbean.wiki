@@ -1,4 +1,58 @@
-To search a bean use the find() method of the RedBean_Decorator.
+<h1>How to find stuff with RedBean</h1>
+<p>
+Sometimes you need to search the database for a perticular set of records and manipulate these. To solve this issue, RedBean offers an easy to use <strong>search API</strong>.
+</p>
+<h2>Searching for beans</h2>
+<p>
+To search for beans in your database you need an instance of the bean class you want to go after and invoke the where() method. Once PHP 5.3 is more common on servers there will be static variant as well. 
+</p>
+
+<pre>
+$person = new Person;
+$persons = $person->where(' name LIKE {nm} and age > {ag} order by customerid asc ', 
+array('name'=>'Geor%','age'=>50));
+</pre>
+
+<p>
+This code will find a set of persons based on your SQL. You can bind values to the SQL template using an array as the second argument. Note that the API uses plain old SQL to search. However there is a little twist here, if a column does not exist, the query will not fail; instead RedBean will re-run the query after replacing the missing column with NULL. This makes sense because in theory columns may have been removed by the garbage collector (however this is not very likely if you don't clean your database all the time). What you get if you run this code is not an array although it behaves like one. You actually get a <strong>can</strong> back.
+</p>
+<h2>Working with Cans</h2>
+<p>
+Cans implement the array-interface so PHP can treat them as arrays, but cans are very lightweight. They only store the IDs of the selected beans, not the entire beans. And, whats more, the beans in the can have not been locked yet so you don't hinder access. To get a real array say:
+</p>
+
+<pre>
+$persons->getBeans();
+</pre>
+
+<p>
+This will also try to lock every single bean for you in the can.
+</p>
+<p>
+To get the number of beans in the can:
+</p>
+
+<pre>
+$persons->count();
+</pre>
+
+<p>
+The can is an iterator and can be used as such:
+</p>
+<ul>
+<li>$can->current(), gets the current bean in the can</li>
+<li>$can->valid(), checks whether there are any more beans in the can</li>
+<li>$can->rewind(), rewinds the internal pointer of the can</li>
+<li>$can->next(), advances to the next bean in the can</li>
+<li>$can->prev(), to the previous bean</li>
+<li>$can->seek(), sets the pointer to a certain key</li>
+<li>$can->key(), gets the current key</li>
+<li>$can->slice( $begin, $end ), takes a slice out of the bean collection (very useful for paging)</li>
+</ul>
+
+
+
+Another way to search a bean is to use the find() method of the RedBean_Decorator.
 
 Customer::find( $customer, $traits );
 
