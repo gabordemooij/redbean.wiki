@@ -1,8 +1,5 @@
-We are going to transfer the existing wiki to github, please hold on.... this wiki will be updated very soon... (probably within 24 hours)
-
 Welcome to the redbean wiki!
+
 RedBean is a kind of alternative ORM solution for php. ORM stands for object-relational-mapping. An ORM solution provides a way to map objects in software to database records in a relational database. RedBean is alternative because it deviates from all ORM solutions I have seen.
 
-For complete documentation visit:
-
-[[http://www.buurtnerd.nl/redbean.htm]]
+We try to keep this WIKI as up-to-date as possible. If you find any errors or ommissions please contact us.
