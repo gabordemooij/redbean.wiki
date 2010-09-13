@@ -1,0 +1,16 @@
+To search a bean use the find() method of the RedBean_Decorator.
+
+Customer::find( $customer, $traits );
+
+Here RedBean will search for an object like $customer, taking into account all properties in array $traits with the specified operators.
+
+Example (search all customers above 50 and female)
+
+<pre>
+<code>
+$customer = new Customer;
+$customer->setGender('f');
+$customer->setAge(50);
+$oldladies = Customer::find( $customer, array( "age"=>">","gender"=>"=" ) );
+</code>
+</pre>
