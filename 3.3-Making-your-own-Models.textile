@@ -1,0 +1,13 @@
+To create your own model, define a model class like this:
+
+<pre>
+<code>
+class Page extends Redbean_Decorator {
+     public function __construct( $id = 0 ) {
+          return parent::__construct( "page" , $id ); //lowercase type here
+     }
+}
+</code>
+</pre>
+
+You can now add your own setters and getters.
