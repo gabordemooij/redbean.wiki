@@ -3,7 +3,7 @@ RedBean is a kind of alternative ORM solution for php. ORM stands for object-rel
 
 Learn RedBean
 
-[Introduction]
+[[Introduction]Introduction]
 [[How to use]]
 [[Features]]
 [[Modes of operations]]
