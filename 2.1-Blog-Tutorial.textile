@@ -8,7 +8,7 @@ Unfortunately we have to assume that you want to 'see' what happens to your data
 
 To clean the database for this example (normally we would never do this) we use the clean() function:
 
-<code>RedBean_OODB::clean();</code>
+<pre><code>RedBean_OODB::clean();</pre></code>
 
 This command will search for any RedBean tables and remove them from the database.It's also a nice way to get rid of Redbean immediately. Exiting with this command as your last instruction will make your program shut down without leaving a trace.
 
