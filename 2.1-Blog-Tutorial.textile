@@ -8,52 +8,43 @@ Unfortunately we have to assume that you want to 'see' what happens to your data
 
 To clean the database for this example (normally we would never do this) we use the clean() function:
 
-
-Code:
-RedBean_OODB::clean();
-
+<code>RedBean_OODB::clean();</code>
 
 This command will search for any RedBean tables and remove them from the database.It's also a nice way to get rid of Redbean immediately. Exiting with this command as your last instruction will make your program shut down without leaving a trace.
 
 Next we need some models; one for the blogpost and one for the comments associated with a specific post. We don't want to write any models ourselves and therefore we accept any input. To generate these models we simple pass a comma separated list of modelnames we want to make use of to the gen() method.
 
-Code:
-RedBean_OODB::gen("BlogPost,Comment");
+<pre><code>RedBean_OODB::gen("BlogPost,Comment");</code></pre>
 
 This function makes the required classes and accessors we need. Now we can begin to use our model classes. First we create a new instance of BlogPost and we set its title, content and creation time:
 
-Code:
-$post = new BlogPost;
+<pre><code>$post = new BlogPost;
 $post->setTitle("My new blogpost about RedBean");
 $post->setContent("Lorem Ipsum");
-$post->setCreated(time());
+$post->setCreated(time());</code></pre>
 
 As you see we can just say "new BlogPost" and the model will be instantiated and assigned. After that, we set some properties of the model. As you see, the model just accepts every property we want, this means that the database will automatically adjust if some object has an extra property and no conversions will ever be needed. The same holds for removing properties, disused properties will result in empty columns or maybe even empty tables, which in turn are spotted by RedBean's garbage collector and stripped from the database. You can also dynamically change the type of a certain property; if created is now an integer, we can convert the whole database column by simply saying: "$post->setCreated('abc');", now instead of an integer the column will be stored as a varchar or a char.
 
 We can apply the same tricks for comments:
 
-Code:
-$comment = new Comment;
-$comment->setMessage("Wow, that's fast!");
+<pre><code>$comment = new Comment;
+$comment->setMessage("Wow, that's fast!");</pre></code>
 
 Here we instantiate a comment model and assign a message to it ("Wow, that's fast!"). As you can see, the same principles apply to any model. Note however that the models are not yet stored in the database.
 
 Next we have to do two things: we want our comment and our blogpost to be stored in the database and we want to associate our comment to the previously created blogpost. Fortunately we can do all these action with just one line of code:
 
-Code:
-$post->add($comment);
+<pre><code>$post->add($comment);</pre></code>
 
 This line does everything we want. It basically says: associate the comment $comment with the blogpost $post. However, in RedBean, associating non-saved objects means automatically saving them. Redbean needs a database id to associate objects with eachother, if RedBean detects the absence of such an id (ID == 0), it will automatically save the objects and try to associate after all.
 
 Now finally we unset the post variable and try to fetch both the post and the comment by using the commands:
 
-Code:
-unset($post);
+<pre><code>unset($post);
 $post = new BlogPost(1);
-$comments=$post->getRelatedComment();
+$comments=$post->getRelatedComment();</pre></code>
 
 And of course, to prove this works we will print out the results.
 
-print the results
-print_r( $post );
-print_r( $comments );
+<pre><code>print_r( $post );
+print_r( $comments );</pre></code>
