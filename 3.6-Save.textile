@@ -1,8 +1,0 @@
-To save a model, use the save() function.
-
-Example
-
-@$page->save();@
-
-
-This will save the page model to the database.
