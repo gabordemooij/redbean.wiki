@@ -1,1 +1,0 @@
-This WIKI provides the documentation required to work with RedBean. To get started take a look at the tutorials. If you have any questions after that consult the reference guide.
