@@ -1,8 +1,0 @@
-To delete an object from the database use the delete() method on the model. Delete() is static.
-
-Example
-
-@Customer::delete( $customer );@
-
-
-Note that redbean will automatically break all associations of an object if you delete it.
