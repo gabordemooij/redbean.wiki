@@ -1,1 +1,0 @@
-This section provides some tutorials to help you kick-start with RedBean.
